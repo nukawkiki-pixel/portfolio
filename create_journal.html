@@ -1,0 +1,332 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Журнал технического обслуживания
+{% endblock %}
+
+{% block body %}
+
+
+    <form method="post">
+        <div class="mb-20">
+            <label for="customer" class="form-label">Заказчик:</label>
+            <input type="text" name="customer" id="customer" class="form-control w-25" placeholder="ТОО 'Eurotransit Terminal'" value="ТОО «Eurotransit Terminal»" required>
+        </div>
+        <div class="mb-20">
+            <label for="executor" class="form-label">Исполнитель:</label>
+            <input type="text" name="executor" id="executor" class="form-control w-25" placeholder="ТОО 'IT Avenues'" list="executors" required>
+            <datalist id="executors">
+                <option value="ТОО «IT Avenues»">
+                <option value="ТОО «GPS TRANS ASIA»">
+            </datalist>
+        </div>
+
+            
+        <!-- ... остальной код остаётся без изменений до этого момента -->
+
+<!-- Кнопка для добавления субподрядчика -->
+<button type="button" id="add-subcontractor" class="btn btn-primary">Добавить субподрядчика</button>
+
+<!-- Поле субподрядчика (скрытое по умолчанию) -->
+<div id="subcontractor-container" class="mb-20" style="display: none;">
+    <label for="subcontractor" class="form-label">Субподрядчик:</label>
+    <input type="text" name="subcontractor" id="subcontractor" class="form-control w-25" placeholder="ТОО «GPS TRANS ASIA»" value="ТОО «GPS TRANS ASIA»">
+    <button type="button" id="remove-subcontractor" class="btn btn-danger">Удалить субподрядчика</button>
+</div>
+
+        
+    
+    
+                        <div class="mb-20">
+                            <label for="system" class="form-label">Система:</label>
+                            <input type="text" name="system" id="system" class="form-control w-25" placeholder="Пример: Орг тех" list="systems">
+                            <datalist id="systems"></datalist>
+                        </div>
+                        
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                                const executorInput = document.getElementById('executor');
+                                const systemInput = document.getElementById('system');
+                                const systemsDatalist = document.getElementById('systems');
+                                const jurnalObsInput = document.getElementById('jurnalobs');
+                        
+                                function updateSystems() {
+                                    const executor = executorInput.value;
+                                    systemsDatalist.innerHTML = ''; // Очищаем список
+                        
+                                    if (executor === "ТОО «IT Avenues»") {
+                                        const systems = [
+                                            'Автоматизированная система контроля и управления транспортным потоком',
+                                            'Система весогабаритного контроля транспортных средств',
+                                            'Автоматизированная система радиационного контроля',
+                                            'Источник бесперебойного питания',
+                                            'Инспекционно-досмотровой комплекс',
+                                            'Прецизионное кондиционирование',
+                                            'Орг. техника',
+                                            'Серверное оборудование',
+                                            'Система интегрированного контроля',
+                                            'Структурированная медная кабельная сеть передачи данных'
+                                        ];
+                        
+                                        systems.forEach(system => {
+                                            let option = document.createElement('option');
+                                            option.value = system;
+                                            systemsDatalist.appendChild(option);
+                                        });
+                                    } else if (executor === "ТОО «GPS TRANS ASIA»") {
+                                                const systems = [
+                                                    'Автоматизированная система контроля доступа транспортных средств,системы контроля и управления доступа персонала',
+                                                    'Активное сетевое оборудование и волоконно-оптических линий связи',
+                                                    'Автоматизированный комплекс барьеров дезинфекционных арочных "Вирстон" автоматической дезинфекции',
+                                                    'Пожарная и охранная сигнализации',
+                                                    'Автоматизированная система досмотра днища автомобиля UVMS SECUSCAN',
+                                                    'Автоматизированная система дистационного измерения темпарутуруы тела физических лиц(тепловизор)',
+                                                                                                    
+                                                ];
+                
+                                            systems.forEach(system => {
+                                            let option = document.createElement('option');
+                                            option.value = system;
+                                            systemsDatalist.appendChild(option);
+                                        });
+                                    }
+                                }
+                        
+                                function updateJournalTitle() {
+                                    const selectedSystem = systemInput.value.trim();
+                                    const startDate = "01.01.2025";
+                                    const endDate = "31.01.2025";
+                        
+                                    if (selectedSystem) {
+                                        jurnalObsInput.value = `Журнал проведенных работ по обслуживанию ${selectedSystem} с ${startDate} по ${endDate}`;
+                                    } else {
+                                        jurnalObsInput.value = "";
+                                    }
+                                }
+                        
+                                executorInput.addEventListener('input', updateSystems);
+                                systemInput.addEventListener('input', updateJournalTitle);
+                            });
+                        </script>
+                        
+                        <div class="text-center my-3">
+                            <input type="text" name="jurnalobs" id="jurnalobs" class="form-control w-50 mx-auto text-center" placeholder="Журнал...">
+                        </div>
+
+                        
+                        
+
+                        <table class="table table-bordered text-center align-middle" id="log-table">
+                            <thead class="table-white">
+                                <tr>
+                                    <th>№</th>
+                                    <th class="w-15">Объект</th>
+                                    <th class="w-15">Тип работ</th>
+                                    <th class="w-15">Наименование работ</th>
+                                    <th class="w-15">Материалы/техника</th>
+                                    <th>Дата начала</th>
+                                    <th>Дата окончания</th>
+                                    <th>Статус</th>
+                                    <th>Примечание</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in logs %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td>{{ log.object_name }}</td>
+                                    <td>{{ log.task_type }}</td>
+                                    <td>{{ log.work_name }}</td>
+                                    <td>{{ log.materials_used if log.materials_used else '-' }}</td>
+                                    <td>{{ log.start_date.strftime('%d.%m.%Y') }}</td>
+                                    <td>{{ log.end_date.strftime('%d.%m.%Y') }}</td>
+                                    <td>{{ log.status }}</td>
+                                    <td>{{ log.comments if log.comments else '-' }}</td>
+                                    <td><button type="button" class="btn btn-success add-row">+</button></td>
+                                </tr>
+                                {% endfor %}
+                                {% for i in range(1, 31) %}
+                                <tr>
+                                    <td>{{ logs|length + i }}</td>
+                                    <td><input type="text" name="object_name_{{ i }}" class="form-control" value="Все объекты"></td>
+                                    <td><input type="text" name="task_type_{{ i }}" class="form-control" value="Плановое ТО"></td>
+                                    <td><input type="text" name="work_name_{{ i }}" class="form-control" value="Ежедневный осмотр"></td>
+                                    <td><textarea name="materials_used_{{ i }}" class="form-control" placeholder="Введите материалы/технику"></textarea></td>
+                                    <td><input type="date" name="start_date_{{ i }}" class="form-control date-field" required></td>
+                                    <td><input type="date" name="end_date_{{ i }}" class="form-control date-field" required></td>
+                                    <td><input type="text" name="status_{{ i }}" class="form-control" value="Выполнено"></td>
+                                    <td><textarea name="comments_{{ i }}" class="form-control" placeholder="Введите примечание"></textarea></td>
+                                    <td><button type="button" class="btn btn-success add-row">+</button></td>
+                                    
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+
+
+
+
+
+
+                        <div style="clear: both;"></div>
+<table id="signature-table" class="table table-bordered text-center align-middle" style="border: 2px solid red;">
+    <thead>
+        <tr>
+            <th>Должность</th>
+            <th>Подпись</th>
+            <th>ФИО</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Заказчик ТОО «Eurotransit Terminal»</td>
+            <td style="height: 50px;"></td>
+            <td>Вдовцева Е.</td>
+        </tr>
+        <tr>
+            <td>Исполнитель ТОО «IT Avenues»</td>
+            <td style="height: 50px;"></td>
+            <td>Ерманов О.</td>
+        </tr>
+        <tr>
+            <td>Исполнитель ТОО «IT Avenues»</td>
+            <td style="height: 50px;"></td>
+            <td>Ерманов О.</td>
+        </tr>
+        <!-- Сюда добавится строка субподрядчика -->
+    </tbody>
+</table>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const addBtn = document.getElementById("add-subcontractor");
+        const removeBtn = document.getElementById("remove-subcontractor");
+        const subcontractorContainer = document.getElementById("subcontractor-container");
+    
+        addBtn?.addEventListener("click", function () {
+            subcontractorContainer.style.display = "block";
+    
+            const signatureTable = document.getElementById("signature-table").querySelector("tbody");
+            const existingRow = signatureTable.querySelector("tr.subcontractor-signature");
+    
+            if (!existingRow) {
+                const newRow = document.createElement("tr");
+                newRow.classList.add("subcontractor-signature");
+                newRow.innerHTML = `
+                    <td>Субподрядчик ТОО «GPS TRANS ASIA»</td>
+                    <td style="height: 50px;"></td>
+                    <td>Абдуллаев Б.</td>
+                `;
+                signatureTable.appendChild(newRow);
+            }
+        });
+    
+        removeBtn?.addEventListener("click", function () {
+            subcontractorContainer.style.display = "none";
+            document.getElementById("subcontractor").value = "";
+    
+            const signatureTable = document.getElementById("signature-table").querySelector("tbody");
+            const subcontractorRow = signatureTable.querySelector("tr.subcontractor-signature");
+            if (subcontractorRow) {
+                subcontractorRow.remove();
+            }
+        });
+    });
+    </script>
+    
+
+
+
+
+
+
+
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        </form>
+                        
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                                const tableBody = document.getElementById("log-table").getElementsByTagName('tbody')[0];
+                        
+                                function updateRowNumbers() {
+                                    const rows = tableBody.getElementsByTagName("tr");
+                                    for (let i = 0; i < rows.length; i++) {
+                                        rows[i].cells[0].textContent = i + 1; // Обновляем номер строки
+                                        const inputs = rows[i].querySelectorAll("input, textarea");
+                                        inputs.forEach(input => {
+                                            if (input.name) {
+                                                const baseName = input.name.replace(/\d+$/, ""); // Удаляем старый номер
+                                                input.name = baseName + (i + 1); // Добавляем новый номер
+                                            }
+                                        });
+                                    }
+                                }
+                        
+                                function addRow(button) {
+                                    let newRow = document.createElement("tr");
+                                    newRow.innerHTML = `
+                                        <td></td>
+                                        <td><textarea type="text" name="object_name_" class="form-control" placeholder="Все объекты"></textarea></td>
+                                        <td><textarea type="text" name="task_type_" class="form-control" placeholder="Плановое ТО"></textarea></td>
+                                        <td><textarea type="text" name="work_name_" class="form-control" placeholder="Ежедневный осмотр"></textarea></td>
+                                        <td><textarea name="materials_used_" class="form-control" placeholder="Введите материалы/технику"></textarea></td>
+                                        <td><input type="date" name="start_date_" class="form-control date-field" required></td>
+                                        <td><input type="date" name="end_date_" class="form-control date-field" required></td>
+                                        <td><input type="text" name="status_" class="form-control" value="Выполнено" readonly></td>
+                                        <td><textarea name="comments_" class="form-control" placeholder="Введите примечание"></textarea></td>
+                                        <td><button type="button" class="btn btn-success add-row">+</button></td>
+                                    `;
+                        
+                                    button.closest("tr").after(newRow);
+                                    updateRowNumbers(); // Обновляем номера строк
+                        
+                                    newRow.querySelector(".add-row").addEventListener("click", function () {
+                                        addRow(this);
+                                    });
+                                }
+                        
+                                // Добавляем обработчики на существующие кнопки "+"
+                                document.querySelectorAll(".add-row").forEach(button => {
+                                    button.addEventListener("click", function () {
+                                        addRow(this);
+                                    });
+                                });
+                        
+                                updateRowNumbers(); // Первоначальный пересчет строк
+                            });
+                        </script>
+                        
+
+                        
+                    
+                    
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("textarea").forEach(function (textarea) {
+            function adjustHeight() {
+                this.style.height = "auto";
+                this.style.height = (this.scrollHeight) + "px";
+                this.closest("tr").style.minHeight = this.style.height;
+            }
+            textarea.setAttribute("style", "height:" + (textarea.scrollHeight) + "px;overflow-y:hidden;");
+            textarea.addEventListener("input", adjustHeight);
+        });
+        
+        document.querySelectorAll(".date-field").forEach(function (input) {
+            input.addEventListener("change", function () {
+                let selectedDate = this.value;
+                document.querySelectorAll(".date-field").forEach(function (dateInput) {
+                    dateInput.value = selectedDate;
+                });
+            });
+        });
+    });
+</script>
+
+
+
+
+
+{% endblock %}

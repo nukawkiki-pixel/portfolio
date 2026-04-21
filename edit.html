@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Редактирование акта
+{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+<div class="container mt-7">
+    <h1>Редактирование акта №{{ article.act_number }}</h1>
+
+    <form method="post">
+        <!-- Заказчик -->
+        <div class="mb-3">
+            <label class="form-label">Заказчик:</label>
+            <input type="text"
+                   name="customer"
+                   class="form-control w-25"
+                   value="{{ article.customer }}"
+                   required>
+        </div>
+
+        <!-- Исполнитель -->
+        <div class="mb-3">
+            <label class="form-label">Исполнитель:</label>
+            <input type="text"
+                   id="executor"
+                   name="executor"
+                   class="form-control w-25"
+                   value="{{ article.executor }}"
+                   list="executors"
+                   required>
+            <datalist id="executors">
+                <option value="ТОО «IT Avenues»">
+                <option value="ТОО «GPS TRANS ASIA»">
+            </datalist>
+        </div>
+
+        <!-- Объект -->
+        <div class="mb-3">
+            <label class="form-label">Объект:</label>
+            <input type="text"
+                   name="object_name"
+                   class="form-control w-25"
+                   value="{{ article.object_name }}"
+                   required>
+        </div>
+
+        <!-- Система -->
+        <div class="mb-3">
+            <label class="form-label">Система:</label>
+            <input type="text"
+                   id="system"
+                   name="system"
+                   class="form-control w-25"
+                   value="{{ article.system }}"
+                   required>
+        </div>
+
+        <!-- Таблица -->
+        <table class="table table-bordered">
+            <tr>
+                <td><b>Объект, оборудование:</b></td>
+                <td colspan="3">
+                    <input type="text"
+                           name="object"
+                           class="form-control"
+                           value="{{ article.object }}">
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Дата:</b></td>
+                <td>
+                    <input type="date"
+       name="date"
+       class="form-control"
+       value="{{ article.date.strftime('%Y-%m-%d') if article.date else '' }}"
+       required>
+
+             
+
+                           required>
+                </td>
+                <td><b>Номер акта:</b></td>
+                <td>
+                    <input type="text"
+                           class="form-control"
+                           value="{{ article.act_number }}"
+                           readonly>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Тексты -->
+        <div class="mb-3">
+            <label class="form-label">План работы:</label>
+            <textarea name="plan" class="form-control" rows="4">{{ article.plan }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Выполненная работа:</label>
+            <textarea name="completed_work" class="form-control" rows="4">{{ article.completed_work }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Использованные материалы:</label>
+            <textarea name="materials" class="form-control" rows="4">{{ article.materials }}</textarea>
+        </div>
+
+        <!-- Время -->
+        <table class="table table-bordered">
+            <tr>
+                <td><b>Выполнил (Ф.И.О.):</b></td>
+                <td>
+                    <input type="text"
+                           name="executor_name"
+                           class="form-control"
+                           value="{{ article.executor_name }}">
+                </td>
+            </tr>
+            <tr>
+                <td><b>Человеко-часы:</b></td>
+                <td>
+                    <input type="number"
+                           name="hours"
+                           class="form-control"
+                           value="{{ article.hours }}">
+                </td>
+            </tr>
+            <tr>
+                <td><b>Начало:</b></td>
+                <td>
+                    <input type="datetime-local"
+       name="start_time"
+       class="form-control"
+       value="{{ article.start_time.strftime('%Y-%m-%dT%H:%M') if article.start_time else '' }}"
+       required>
+
+
+
+                </td>
+            </tr>
+            <tr>
+                <td><b>Окончание:</b></td>
+                <td>
+                    <input type="datetime-local"
+       name="end_time"
+       class="form-control"
+       value="{{ article.end_time.strftime('%Y-%m-%dT%H:%M') if article.end_time else '' }}"
+       required>
+
+             
+
+                </td>
+            </tr>
+        </table>
+
+        <!-- Подписи -->
+        <div class="mb-3">
+            <label><b>Подпись заказчика:</b></label>
+            <input type="text"
+                   name="customer_signature"
+                   class="form-control"
+                   value="{{ article.customer_signature }}">
+        </div>
+
+        <div class="mb-3">
+            <label><b>Подпись исполнителя:</b></label>
+            <input type="text"
+                   name="executor_signature"
+                   class="form-control"
+                   value="{{ article.executor_signature }}">
+        </div>
+
+        <!-- Субподрядчик -->
+        <div id="subcontractor-signature" style="display:none;">
+            <label><b>Субподрядчик:</b></label>
+            <input type="text"
+                   name="subcontractor_signature"
+                   class="form-control"
+                   value="{{ article.subcontractor_signature }}">
+        </div>
+
+        <script>
+            const executorField = document.getElementById('executor');
+            const subBlock = document.getElementById('subcontractor-signature');
+
+            function toggleSub() {
+                subBlock.style.display =
+                    executorField.value.includes('GPS') ? 'block' : 'none';
+            }
+
+            executorField.addEventListener('input', toggleSub);
+            document.addEventListener('DOMContentLoaded', toggleSub);
+        </script>
+
+        <div class="mb-3">
+            <label><b>Госконтроль:</b></label>
+            <input type="text"
+                   name="state_service_signature"
+                   class="form-control"
+                   value="{{ article.state_service_signature }}">
+        </div>
+
+        <!-- Кнопки -->
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-success">
+                💾 Сохранить изменения
+            </button>
+
+            <a href="/posts/{{ article.id }}"
+   class="btn btn-secondary">
+   ↩ Назад
+</a>
+
+        </div>
+    </form>
+</div>
+{% endblock %}

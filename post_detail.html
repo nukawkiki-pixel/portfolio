@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}-
+    Акт №{{ article.act_number }}
+{% endblock %}
+{% set hide_header = True %}
+{% block body %}
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+<div class="container mt-5">
+
+<div class="print-area">
+
+
+    <table class="act-header">
+        <tr>
+          <!-- ЛЕВО -->
+          <td class="header-left">
+            <h5><b>Заказчик:</b> {{ article.customer }}</h5>
+            <h5><b>Объект:</b> {{ article.object_name }}</h5>
+            <h5><b>Исполнитель:</b> {{ article.executor }}</h5>
+            <h5><b>Система:</b> {{ article.system }}</h5>
+          </td>
+      
+          <!-- ПРАВО -->
+          <td class="header-right">
+            {% if 'GPS' in article.executor %}
+                <img
+                  src="{{ url_for('static', filename='css/img/GPS.png') }}"
+                  alt="GPS TRANS ASIA"
+                  class="header-logo">
+            {% else %}
+                <img
+                  src="{{ url_for('static', filename='css/img/ITAVENUE.png') }}"
+                  alt="IT Avenues"
+                  class="header-logo">
+            {% endif %}
+        </td>
+        
+        </tr>
+      </table>
+      
+      <div class="text-center act-title-wrap">
+        <h5 class="act-title">{{ article.montaj }}</h5>
+      </div>
+      
+    
+
+    <div class="row mb-4 align-items-start">
+        <div class="col-6">
+          <h5>
+            <b>Объект, оборудование (наименование):</b><br>
+            {{ article.object }}
+          </h5>
+        </div>
+      
+        <div class="col-3 text-end">
+          <h5>
+            <b>Дата:</b><br>
+            {{ article.date.strftime('%d-%m-%Y') }}
+
+          </h5>
+        </div>
+      
+        <div class="col-3 text-end">
+          <h5>
+            <b>Номер акта:</b><br>
+            {{ article.act_number }}
+          </h5>
+        </div>
+      </div>
+      
+    
+
+
+    <div class="mb-4 plan-section">
+        <h5><b>План работы (монтаж, ТО, выявленные дефекты, неисправности): </b></h5>
+        <p>{{ article.plan }}</p>
+    </div>
+    
+    <div class="mb-4">
+        <tr>
+        <h5><b>Выполненная работа:</b></h5>
+        <p>{{ article.completed_work }}</p>
+    </tr>
+    </div>
+    
+    <div class="mb-4">
+        <h5><b>Использованные материалы (оборудование):</b></h5>
+        <p>{{ article.materials }}</p>
+    </div>
+    
+    <div class="table-responsive mb-4">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th rowspan="2">Выполнено (Ф.И.О.):</th>
+                    <th rowspan="2">Человеко-часы</th>
+                    <th colspan="2">Дата и время</th>
+                </tr>
+                <tr>
+                    <th>Начала</th>
+                    <th>Окончания</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ article.executor_name }}</td>
+                    <td>{{ article.hours }}</td>
+                    <td>{{ article.start_time.strftime('%d-%m-%Y %H:%M') }}</td>
+                    <td>{{ article.end_time.strftime('%d-%m-%Y %H:%M') }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+
+    <div class="avoid-break">
+
+        <!-- ЗАКАЗЧИК -->
+        <div class="mb-12">
+            <p class="sign-title"><b>Ф.И.О.11 и подпись ЗАКАЗЧИКА:</b></p>
+        
+            <div class="sign-row">
+                <span class="sign-text">
+                    ТОО «Eurotransit Terminal» &nbsp;&nbsp; {{ article.customer_signature }}
+                </span>
+        
+                <span class="sign-line"></span>
+        
+                <img src="{{ url_for('static', filename='css/img/podpis.png') }}"
+                     class="sign-img"
+                     alt="Подпись">
+            </div>
+        </div>
+        
+    
+        <!-- ИСПОЛНИТЕЛЬ -->
+        <div class="mb-12">
+            <p class="sign-title"><b>Ф.И.О. и подпись ИСПОЛНИТЕЛЯ:</b></p>
+        
+            <div class="sign-row">
+                <span class="sign-text">
+                    ТОО «IT Avenues» &nbsp;&nbsp; {{ article.executor_signature }}
+                </span>
+        
+                <span class="sign-line"></span>
+            </div>
+        </div>
+        
+        
+    
+        <!-- СУБПОДРЯДЧИК -->
+        {% if article.executor == "ТОО «GPS TRANS ASIA»" %}
+<div class="mb-12">
+    <p class="sign-title"><b>Ф.И.О. и подпись СУБПОДРЯДЧИКА:</b></p>
+
+    <div class="sign-row">
+        <span class="sign-text">
+            ТОО «GPS TRANS ASIA» &nbsp;&nbsp; {{ article.subcontractor_signature }}
+        </span>
+
+        <span class="sign-line"></span>
+    </div>
+</div>
+{% endif %}
+
+    
+        <!-- ГОСКОНТРОЛЬ -->
+        <div class="mb-5 sign-block-gov">
+            <p class="sign-title">
+                <b>Ф.И.О. и подпись представителя Государственной контролирующей службы (при необходимости):</b>
+            </p>
+        
+        <!-- Только для даукенова чтобы укоротить линию -->
+        <div class="sign-row sign-row-gov">
+            <span class="sign-text">
+              {{ article.state_service_signature }}
+            </span>
+            <span class="sign-line sign-line-gov"></span>
+          </div>
+          
+          
+
+    <!-- это от верхевного -->
+
+
+
+</div>
+</div>
+
+<div class="action-buttons no-print">
+
+    <form method="POST"
+          action="/posts/{{ article.id }}/del"
+          onsubmit="return confirm('Удалить акт?');">
+        <button type="submit" class="btn btn-danger">
+            Удалить
+        </button>
+    </form>
+
+    <a href="/articles/{{ article.id }}/edit"
+       class="btn btn-warning">
+        ✏️ Редактировать
+    </a>
+
+    <button class="btn btn-primary"
+            onclick="window.print()">
+        🖨 Печать
+    </button>
+
+</div>
+
+  
+  
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+      var executor = "{{ article.executor }}";
+      var executorImage = document.getElementById('executor-image');
+  
+      if (executor === "ТОО «GPS TRANS ASIA»") {
+          executorImage.src = "{{ url_for('static', filename='css/img/GPS.png') }}";
+      } else if (executor === "ТОО «IT Avenues»") {
+          executorImage.src = "{{ url_for('static', filename='css/img/ITAVENUE.png') }}";
+      }
+  });
+  </script>
+  
+
+
+
+
+
+{% endblock %}

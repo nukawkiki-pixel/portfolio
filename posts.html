@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Системы для журнала IT AVENUE</h1>
+    <ul class="system-list">
+        <li><a href="{{ url_for('journalit', system='VISY (АСКУТП) ГРНЗ') }}" class="folder"><i class="fas fa-folder"></i> VISY (АСКУТП) ГРНЗ</a></li>
+        <li><a href="{{ url_for('journalit', system='VISY(Весогабарит)') }}" class="folder"><i class="fas fa-folder"></i> VISY(Весогабарит)</a></li>
+        <li><a href="{{ url_for('journalit', system='АСРК') }}" class="folder"><i class="fas fa-folder"></i> АСРК</a></li>
+        <li><a href="{{ url_for('journalit', system='ИБП') }}" class="folder"><i class="fas fa-folder"></i> ИБП</a></li>
+        <li><a href="{{ url_for('journalit', system='ИДК') }}" class="folder"><i class="fas fa-folder"></i> ИДК</a></li>
+        <li><a href="{{ url_for('journalit', system='Кондиционирование') }}" class="folder"><i class="fas fa-folder"></i> Кондиционирование</a></li>
+        <li><a href="{{ url_for('journalit', system='Орг. техника') }}" class="folder"><i class="fas fa-folder"></i> Орг. техника</a></li>
+        <li><a href="{{ url_for('journalit', system='Серверное оборудование') }}" class="folder"><i class="fas fa-folder"></i> Серверное оборудование</a></li>
+        <li><a href="{{ url_for('journalit', system='СИК') }}" class="folder"><i class="fas fa-folder"></i> СИК</a></li>
+        <li><a href="{{ url_for('journalit', system='СКС') }}" class="folder"><i class="fas fa-folder"></i> СКС</a></li>
+    </ul>
+
+    <div class="container">
+        <h1>Системы для журнала GPS TRANS ASIA</h1>
+        <ul class="system-list"> 
+            <li><a href="{{ url_for('journalgps', system='АСКДТС') }}" class="folder"><i class="fas fa-folder"></i> АСКДТС</a></li>
+            <li><a href="{{ url_for('journalgps', system='АСО') }}" class="folder"><i class="fas fa-folder"></i> АСО</a></li>
+            <li><a href="{{ url_for('journalgps', system='Видеонаблюдение') }}" class="folder"><i class="fas fa-folder"></i> Видеонаблюдение</a></li>
+            <li><a href="{{ url_for('journalgps', system='Дезинфекция Вирстон') }}" class="folder"><i class="fas fa-folder"></i> Дезинфекция Вирстон</a></li>
+            <li><a href="{{ url_for('journalgps', system='Дисплеи NEC') }}" class="folder"><i class="fas fa-folder"></i> Дисплеи NEC</a></li>
+            <li><a href="{{ url_for('journalgps', system='ПС') }}" class="folder"><i class="fas fa-folder"></i> ПС</a></li>
+            <li><a href="{{ url_for('journalgps', system='СДД') }}" class="folder"><i class="fas fa-folder"></i> СДД</a></li>
+            <li><a href="{{ url_for('journalgps', system='Тепловизоры') }}" class="folder"><i class="fas fa-folder"></i> Тепловизоры</a></li>
+        </ul>
+        <style>
+            .folder i {
+                color: gold;
+            }
+        </style>
+
+    <h2>Добро пожаловать на порталkkkk</h2>
+    <p>Здесь можно выбрать систему и просмотреть подробности.</p>
+</div>  
+{% endblock %}

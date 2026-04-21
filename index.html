@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block body %}
+<div class="container glass">
+    <h1 class="mb-4">Системы</h1>
+
+    <ul class="system-list">
+
+        <!-- VISY (АСКУТП) ГРНЗ -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='VISY (АСКУТП) ГРНЗ') }}" class="folder">
+                <i class="fas fa-folder"></i> VISY (АСКУТП) ГРНЗ
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=VISY (АСКУТП) ГРНЗ" class="action">➕ Создать акт</a>
+                <a href="/posts?system=VISY (АСКУТП) ГРНЗ" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- VISY (Весогабарит) -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='VISY(Весогабарит)') }}" class="folder">
+                <i class="fas fa-folder"></i> VISY (Весогабарит)
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=VISY(Весогабарит)" class="action">➕ Создать акт</a>
+                <a href="/posts?system=VISY(Весогабарит)" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- АСРК -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='АСРК') }}" class="folder">
+                <i class="fas fa-folder"></i> АСРК
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=АСРК" class="action">➕ Создать акт</a>
+                <a href="/posts?system=АСРК" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- ИБП -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='ИБП') }}" class="folder">
+                <i class="fas fa-folder"></i> ИБП
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=ИБП" class="action">➕ Создать акт</a>
+                <a href="/posts?system=ИБП" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- ИДК -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='ИДК') }}" class="folder">
+                <i class="fas fa-folder"></i> ИДК
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=ИДК" class="action">➕ Создать акт</a>
+                <a href="/posts?system=ИДК" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Кондиционирование -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='Кондиционирование') }}" class="folder">
+                <i class="fas fa-folder"></i> Кондиционирование
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Кондиционирование" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Кондиционирование" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Орг. техника -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='Орг. техника') }}" class="folder">
+                <i class="fas fa-folder"></i> Орг. техника
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Орг. техника" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Орг. техника" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Серверное оборудование -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='Серверное оборудование') }}" class="folder">
+                <i class="fas fa-folder"></i> Серверное оборудование
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Серверное оборудование" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Серверное оборудование" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- СИК -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='СИК') }}" class="folder">
+                <i class="fas fa-folder"></i> СИК
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=СИК" class="action">➕ Создать акт</a>
+                <a href="/posts?system=СИК" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- СКС -->
+        <li class="system-item">
+            <a href="{{ url_for('system_detail', system='СКС') }}" class="folder">
+                <i class="fas fa-folder"></i> СКС
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=СКС" class="action">➕ Создать акт</a>
+                <a href="/posts?system=СКС" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+    </ul>
+
+    <hr class="my-4">
+
+    <h2>Добро пожаловать на портал</h2>
+    <p>Выберите систему, чтобы просмотреть данные или создать новые записи.</p>
+</div>
+{% endblock %}
+

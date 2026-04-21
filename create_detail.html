@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Детали журнала технического обслуживания
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="text-center">Журнал: {{ journal.title }}</h2>
+    <p><strong>Заказчик:</strong> {{ journal.customer }}</p>
+    <p><strong>Исполнитель:</strong> {{ journal.executor }}</p>
+    {% if journal.subcontractor %}
+        <p><strong>Субподрядчик:</strong> {{ journal.subcontractor }}</p>
+    {% endif %}
+    <p><strong>Объект:</strong> {{ journal.object_name }}</p>
+    <p><strong>Система:</strong> {{ journal.system }}</p>
+    <p><strong>Период:</strong> {{ journal.start_date }} - {{ journal.end_date }}</p>
+
+    <h3 class="mt-4">Записи в журнале</h3>
+    <table class="table table-bordered text-center align-middle">
+        <thead class="table-white">
+            <tr>
+                <th>№</th>
+                <th>Тип работ</th>
+                <th>Наименование работ</th>
+                <th>Материалы/техника</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Статус</th>
+                <th>Примечание</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in journal.entries %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ entry.task_type }}</td>
+                <td>{{ entry.work_name }}</td>
+                <td>{{ entry.materials_used if entry.materials_used else '-' }}</td>
+                <td>{{ entry.start_date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ entry.end_date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ entry.status }}</td>
+                <td>{{ entry.comments if entry.comments else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block body %}
+<div class="container glass">
+    <h1 class="mb-4">Системы</h1>
+
+    <ul class="system-list">
+
+        <!-- АСКДТС -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='АСКДТС СКУД') }}" class="folder">
+                <i class="fas fa-folder"></i> АСКДТС СКУД
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=АСКДТС СКУД" class="action">➕ Создать акт</a>
+                <a href="/posts?system=АСКДТС СКУД" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- АСО -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='АСО') }}" class="folder">
+                <i class="fas fa-folder"></i> АСО
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=АСО" class="action">➕ Создать акт</a>
+                <a href="/posts?system=АСО" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Видеонаблюдение -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='Видеонаблюдение') }}" class="folder">
+                <i class="fas fa-folder"></i> Видеонаблюдение
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Видеонаблюдение" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Видеонаблюдение" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Дезинфекция Вирстон -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='Дезинфекция Вирстон') }}" class="folder">
+                <i class="fas fa-folder"></i> Дезинфекция Вирстон
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Дезинфекция Вирстон" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Дезинфекция Вирстон" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Дисплеи NEC -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='Дисплеи NEC') }}" class="folder">
+                <i class="fas fa-folder"></i> Дисплеи NEC
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Дисплеи NEC" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Дисплеи NEC" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- ПС -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='ПС') }}" class="folder">
+                <i class="fas fa-folder"></i> ПС
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=ПС" class="action">➕ Создать акт</a>
+                <a href="/posts?system=ПС" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- СДД -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='СДД') }}" class="folder">
+                <i class="fas fa-folder"></i> СДД
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=СДД" class="action">➕ Создать акт</a>
+                <a href="/posts?system=СДД" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+        <!-- Тепловизоры -->
+        <li class="system-item">
+            <a href="{{ url_for('article_detail', system='Тепловизоры') }}" class="folder">
+                <i class="fas fa-folder"></i> Тепловизоры
+            </a>
+            <div class="system-actions">
+                <a href="/create?system=Тепловизоры" class="action">➕ Создать акт</a>
+                <a href="/posts?system=Тепловизоры" class="action">📘 Журнал</a>
+            </div>
+        </li>
+
+    </ul>
+
+    <hr class="my-4">
+
+    <h2>Добро пожаловать на портал</h2>
+    <p>Выберите систему, чтобы просмотреть акты или создать новые записи.</p>
+</div>
+{% endblock %}

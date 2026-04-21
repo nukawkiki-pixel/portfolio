@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ system }} - Акты{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".month-toggle").forEach(button => {
+            button.addEventListener("click", function () {
+                const target = document.getElementById(this.dataset.target);
+                if (target.style.display === "none") {
+                    target.style.display = "block";
+                    this.textContent = "📂 " + this.dataset.month;
+                } else {
+                    target.style.display = "none";
+                    this.textContent = "📁 " + this.dataset.month;
+                }
+            });
+        });
+    });
+
+    function getMonthName(monthNumber) {
+        const months = [
+            "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+            "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+        ];
+        return months[monthNumber - 1] || "Неизвестный месяц";
+    }
+</script>
+
+<div class="container mt-5">
+    <h1>Акты для системы "{{ system }}"</h1>
+
+    {% if articles %}
+        {% set grouped_articles = {} %}
+        {% for el in articles %}
+            {% set month_key = el.date.strftime('%Y-%m') if el.date else "Без даты" %}
+            {% if month_key not in grouped_articles %}
+                {% set _ = grouped_articles.update({month_key: []}) %}
+            {% endif %}
+            {% set _ = grouped_articles[month_key].append(el) %}
+        {% endfor %}
+
+        {% for month_key, acts in grouped_articles.items() | sort(reverse=True) %}
+            {% set year, month = month_key.split('-') if '-' in month_key else ('Без даты', '00') %}
+            {% set month_name = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+                                "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"][(month|int - 1) if month.isdigit() else 0] %}
+            
+            <button class="month-toggle btn btn-primary mb-2" data-target="folder-{{ loop.index }}" data-month="{{ month_name }} {{ year }}">
+                📁 {{ month_name }} {{ year }}
+            </button>
+            <ul id="folder-{{ loop.index }}" style="display: none; padding-left: 20px;">
+                {% for el in acts %}
+                    <li>
+                        <a href="{{ url_for('posts_detail', id=el.id) }}" class="btn btn-warning">
+                            Акт №{{ "%03d"|format(loop.index) }} ({{ el.date.strftime('%d.%m.%Y') if el.date else "Дата не указана" }}
+                            )
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+            
+            
+        {% endfor %}
+    {% else %}
+        <p>Нет доступных актов для этой системы.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

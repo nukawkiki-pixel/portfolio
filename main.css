@@ -1,0 +1,669 @@
+                                                            /* ОСНОВНЫЕ СТИЛИ ГЛАВНОГО САЙТА */
+html, body {
+  height: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  font-family: 'Times New Roman', sans-serif;
+  color: #333;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/static/css/img/nurjl.jpg") center / cover no-repeat;
+  filter: blur(4px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+.container {
+  width: 100%;
+  max-width: 210mm;
+  padding: 8mm;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  margin: 30px auto;
+}
+.no-print .btn-warning {
+  background: linear-gradient(135deg, #ffc107, #ffb300);
+  border: none !important;
+  color: #000;
+}
+
+.no-print .btn-warning:hover {
+  background: linear-gradient(135deg, #ffb300, #ffa000);
+}
+/* ===== КНОПКИ В ШАПКЕ ===== */
+.no-print .btn {
+  border-radius: 14px !important;
+  font-weight: 600;
+  padding: 8px 18px;
+  transition: all 0.2s ease;
+}
+
+/* Hover-эффект */
+.no-print .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+.no-print .btn img {
+  transition: transform 0.2s ease;
+}
+
+.no-print .btn:hover img {
+  transform: scale(1.1);
+}
+.no-print .btn {
+  backdrop-filter: blur(4px);
+}
+
+
+
+
+                                                                /* ДЛЯ СИСТЕМ ТОО IT AVENUE И GPS TRANS ASIA  */
+.system-list {
+    padding-left: 0;
+}
+
+.system-item {
+    list-style: none;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.folder {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #0d6efd;
+    font-weight: 500;
+}
+
+.folder:hover {
+    background: rgba(13, 110, 253, 0.1);
+}
+
+.system-actions {
+    display: none;
+    margin-left: 34px;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.system-item:hover .system-actions {
+    display: block;
+}
+
+.system-actions .action {
+    margin-right: 12px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.system-actions .action:hover {
+    color: #0d6efd;
+}
+
+                                                                /* ДЛЯ БЛОКОВ ГДЕ СИСТЕМА ABOUT.HTML СТЛЕКНЯННЫЫЕ */
+
+/* ===== GLASS CONTAINER ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.20); /* прозрачность */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+      0 8px 30px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+
+  padding: 24px;
+}
+.glass h1 {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.system-list li a {
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.system-list li a:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.glass hr {
+  border: none;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 20px 0;
+}
+@media print {
+  .glass {
+      background: white !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+      border: none !important;
+  }
+}
+
+                                                                  /* ДЛЯ ОСНОВНОГО КОНТЕЙНЕРЕ BASE.HTML  */
+
+/* ===== GLASS HEADER ===== */
+.glass-header {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+      0 6px 25px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  padding: 14px 22px;
+}
+.glass-header .btn {
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+}
+.glass-header span.fs-4 {
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+@media print {
+  .glass-header {
+      background: white !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+      border: none !important;
+  }
+}
+                                                                /* ДЛЯ КОНТЕЙНЕРА ABOUT IBDEX HTML ДЛЯ ПАПОК  */
+/* ===== SYSTEM LIST ===== */
+.system-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+/* Один элемент системы */
+.system-list li {
+  margin-bottom: 12px;
+}
+
+/* Сама папка */
+.system-list .folder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+  border-radius: 12px;
+
+  text-decoration: none;
+  font-weight: 600;
+
+  background: rgba(255, 193, 7, 0.22);   /* жёлтый glass */
+  color: #2b2b2b;
+
+  border: 1px solid rgba(255, 193, 7, 0.4);
+  backdrop-filter: blur(6px);
+
+  transition: all 0.25s ease;
+}
+
+/* Иконка папки */
+.system-list .folder i {
+  font-size: 18px;
+  color: #ffc107;
+}
+
+/* Hover */
+.system-list .folder:hover {
+  background: rgba(255, 193, 7, 0.4);
+  transform: translateX(6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Действия под папкой */
+.system-actions {
+  margin-left: 34px;
+  margin-top: 6px;
+  display: flex;
+  gap: 14px;
+}
+
+/* Кнопки действий */
+.system-actions .action {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+.system-actions .action:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+@media print {
+  .system-folder,
+  .system-card {
+      background: white !important;
+      border: none !important;
+      box-shadow: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+.act-header {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px !important;
+}
+
+.header-left h5 {
+  margin: 0;
+}
+
+.header-right {
+  width: 240px;
+  vertical-align: top;
+  text-align: right;
+  line-height: 0;
+}
+
+.header-logo {
+  display: block;
+  max-width: 220px;
+  max-height: 130px;
+  object-fit: contain;
+  line-height: normal;
+}
+
+.act-title-wrap {
+  margin-top: 0 !important;
+}
+
+.act-title {
+  margin-top: 0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media print {
+  body::before {
+      display: none !important;
+  }
+
+  body {
+      background: white !important;
+  }
+}
+
+@media print {
+
+    /* скрываем кнопки, формы, управление */
+    .no-print {
+    display: none !important;
+    }
+
+    /* печатаем ТОЛЬКО акт */
+    body {
+    background: white !important;
+    }
+
+    /* формат A4 */
+    @page {
+    size: A4;
+    margin: 15mm 15mm 8mm 15mm;
+    }
+
+    /* контейнер без отступов bootstrap */
+    .container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    }
+
+    /* таблицы и подписи не рвём */
+    table,
+    .avoid-break {
+    page-break-inside: avoid;
+    }
+}
+/* ====== ПОДПИСИ ====== */
+
+.signatures {
+    margin-top: 30px;
+  }
+  
+  .signature-block {
+    margin-bottom: 25px;
+  }
+  
+  .signature-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .signature-line span {
+    white-space: nowrap;
+  }
+  
+  .signature-border {
+    flex: 1;
+    border-bottom: 1px solid #000;
+    height: 1px;
+  }
+  
+  .signature-img {
+    height: 50px;
+    margin-left: 10px;
+  }
+  
+  @media print {
+    body {
+      zoom: 0.85;
+    }
+  }
+  
+
+  /* ЭТО ДЛЯ ПОДПИСИ  */
+/* Заголовок почти вплотную */
+.sign-title {
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+/* Общая строка подписи */
+.sign-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Текст слева */
+.sign-text {
+  white-space: nowrap;
+  padding-right: 8px;
+}
+
+/* Линия */
+.sign-line {
+  flex: 1;
+  border-bottom: 1px solid #000;
+}
+
+/* Для длинного текста (госконтроль) */
+.long-text .sign-text {
+  white-space: normal;
+  max-width: 65%;
+}
+
+/* Подпись ВДОВЦОВА — ТОЛЬКО у заказчика */
+.sign-img {
+  position: absolute;
+  right: 130px;
+  bottom: -18px;
+  height: 100px;
+}
+
+/* ПЕЧАТЬ */ @media print { .sign-row { font-size: 12pt !important; line-height: 1.4; } .sign-title { font-size: 12pt !important; } .sign-text { font-size: 12pt !important; } .long-text .sign-text { max-width: 75%; } /* ЭТО РАЗМЕР МЕНЯТЬ ПРИ ПЕЧАТИ */ .sign-img { height: 130px; right: 150px; bottom: -30px; } .sign-line { border-bottom: 1.5px solid #131212; } }
+
+
+
+                                                                                                /* чтобы даукенов не рвался линия */
+.avoid-break,
+.sign-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+
+                                                                                                  /* ===== ГОСКОНТРОЛЬ: ПОЛНЫЙ ТЕКСТ + ЛИНИЯ ===== */
+.sign-row-gov {
+  display: flex;
+  align-items: flex-end;
+}
+
+.sign-row-gov .sign-text {
+  white-space: normal;      /* ✅ можно переносить */
+  flex: 0 1 auto;           /* текст занимает сколько нужно */
+  padding-right: 10px;
+  max-width: 65%;
+}
+
+.sign-row-gov .sign-line {
+  flex: 1 !important;
+  width: auto !important;
+  margin-left: 10px;
+  border-bottom: 1px solid #000;
+  height: 1em;
+  white-space: normal;
+}
+
+
+
+
+@media print {
+  .sign-row-gov .sign-line {
+      border-bottom: 1.5px solid #000;
+  }
+}
+
+
+@media print {
+  body {
+      font-size: 16pt;
+  }
+
+  table {
+      font-size: 16pt;
+  }
+}
+
+.executor-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+
+.executor-text {
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.executor-logo-cell {
+  width: 60px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.executor-logo {
+  height: 28px;      /* можно 26–30 */
+  display: block;
+  margin: 0 auto;
+}
+
+@media print {
+  .executor-logo {
+    height: 30px;    /* 🔥 при печати */
+  }
+}
+
+
+
+
+
+
+
+                                                                                        /* ===== ГОСКОНТРОЛЬ: КОРОТКАЯ ЛИНИЯ ===== */
+.sign-row-gov .sign-line-gov {
+  flex: none !important;
+  width: 30% !important;   /* ← МЕНЯЙ ТУТ */
+  margin-left: 60px;
+  border-bottom: 1px solid #000;
+}
+@media print {
+  .sign-row-gov .sign-line-gov {
+    width: 30% !important;
+  }
+}
+
+@media print {
+  .no-print {
+      display: none !important;
+  }
+}
+                                                        /* ДЛЯ СКРЫТИЕ КНОПКИ ПЕЧАТЬ */
+@media print {
+  .print-btn,
+  .btn,
+  button {
+    display: none !important;
+  }
+}
+
+.action-buttons-horizontal {
+  display: flex;
+  align-items: center;       /* ⬅ ВАЖНО */
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action-buttons-horizontal form {
+  margin: 0;
+  display: flex;             /* ⬅ ВАЖНО */
+}
+
+.action-buttons-horizontal .btn {
+  height: 42px;              /* ⬅ одинаковая высота */
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-buttons-horizontal {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+                                                          /* ЭТО ДЛЯ КНОПКИ НАЗАД */
+.global-back-btn {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.global-back-btn .btn {
+  width: 200px;
+}
+
+
+                                                        /* Это для поискового блока */
+.acts-layout {
+    display: flex;
+    gap: 20px;
+}
+
+.search-panel {
+    width: 260px;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.search-panel input {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 6px;
+}
+
+.search-results {
+    padding-left: 15px;
+}
+
+.search-results li {
+    margin-bottom: 6px;
+}
+
+.acts-content {
+    flex: 1;
+}
+
+
+
+
+
+
+

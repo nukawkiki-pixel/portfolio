@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Акт выполненных работ IT AVENUE
+{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+<div class="container mt-7">
+    <h1>Добавление акта</h1>
+        <form method="post">
+            <div class="mb-3">
+        <label for="customer" class="form-label">Заказчик:</label>
+    <input type="text" name="customer" id="customer" class="form-control w-25" placeholder="ТОО 'Eurotransit Terminal" value="«Eurotransit Terminal»" required></div>
+        
+<div class="mb-3">
+    <label class="form-label">Исполнитель:</label>
+        <input
+            type="text"
+            id="executor"
+            name="executor"
+            class="form-control w-25"
+            value="{{ executor or '' }}"
+            {% if system_readonly %}readonly{% endif %}
+            list="executors"
+            required>
+{% if not system_readonly %}
+<datalist id="executors">
+    <option value="ТОО «IT Avenues»">
+        <option value="ТОО «GPS TRANS ASIA»">
+    </datalist>
+    {% endif %}
+</div>
+        
+        
+        
+
+        <input type="hidden" name="company" id="company" value="GPS TRANS ASIA">
+
+        <div class="mb-3">
+            <label for="object_name" class="form-label">Объект:</label>
+            <input type="text" name="object_name" id="object_name" class="form-control w-25" placeholder="ПП Нур-Жолы"  value="ПП «Нур-Жолы»" required>
+        </div>  
+        
+        <div class="mb-3">
+            <label class="form-label">Система:</label>
+            <input
+                type="text"
+                id="system"
+                name="system"
+                class="form-control w-25"
+                value="{{ system or '' }}"
+                {% if system_readonly %}readonly{% endif %}
+                {% if not system_readonly %}list="systems"{% endif %}
+                required
+            >
+        
+            {% if not system_readonly %}
+            <datalist id="systems"></datalist>
+            {% endif %}
+        </div>
+        
+        
+        {% if not system_readonly %}
+<script>
+const executorInput = document.getElementById('executor');
+const systemsDatalist = document.getElementById('systems');
+
+executorInput.addEventListener('input', function () {
+    const executor = executorInput.value;
+    systemsDatalist.innerHTML = '';
+
+    if (executor === "ТОО «IT Avenues»") {
+        [
+          'VISY (АСКУТП) ГРНЗ',
+          'VISY(Весогабарит)',
+          'АСРК',
+          'ИБП',
+          'ИДК',
+          'Кондиционирование',
+          'Орг. техника',
+          'Серверное оборудование',
+          'СИК',
+          'СКС'
+        ].forEach(v => {
+            const o = document.createElement('option');
+            o.value = v;
+            systemsDatalist.appendChild(o);
+        });
+    }
+
+    if (executor === "ТОО «GPS TRANS ASIA»") {
+        [
+          'АСКДТС СКУД',
+          'АСО',
+          'Видеонаблюдение',
+          'Дезинфекция Вирстон',
+          'Дисплеи NEC',
+          'ПС',
+          'СДД',
+          'Тепловизоры'
+        ].forEach(v => {
+            const o = document.createElement('option');
+            o.value = v;
+            systemsDatalist.appendChild(o);
+        });
+    }
+});
+</script>
+{% endif %}
+
+        
+
+
+        
+        
+        <div class="text-center my-3">
+            <input type="text" name="montaj" id="montaj" class="form-control w-50 mx-auto text-center" placeholder="пример" value="АКТ ВЫПОЛНЕННЫХ РАБОТ ПО МОНТАЖУ, ТЕХНИЧЕСКОМУ ОБСЛУЖИВАНИЮ, ИСПОЛНЕНИЯ ЗАЯВОК И РЕМОНТУ" >
+        </div>
+        
+        
+        
+        <table class="table table-bordered">
+            <tr>
+                <td><b>Объект, оборудование (наименование):</b></td>
+                <td colspan="2">
+                    <input type="text" name="object" class="form-control" placeholder="Введите наименование объекта или оборудования" value="ПП «Нур-Жолы»,">
+                </td>
+            </tr>
+    
+            <tr>
+                <td><b>Дата:</b></td>
+                <td>
+                    <input type="date" name="date" id="date" class="form-control" required>
+                </td>
+                <td><b>Номер акта:</b></td>
+                <td>
+                    <input type="text"
+       class="form-control"
+       value="{{ next_act_number }}"
+       placeholder="Введите номер акта">
+
+                </td>
+            </tr>
+        </table>
+        <div class="mb-3">
+            <label for="plan" class="form-label">План работы:</label>
+            <textarea name="plan" id="plan" class="form-control" rows="4" placeholder="Опишите план работ"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="completed_work" class="form-label">Выполненная работа:</label>
+            <textarea name="completed_work" id="completed_work" class="form-control" rows="4" placeholder="Описание выполненной работы"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="materials" class="form-label">Использованные материалы:</label>
+            <textarea name="materials" id="materials" class="form-control" rows="4" placeholder="Укажите использованные материалы"></textarea>
+        </div>
+        <table class="table table-bordered">
+            <tr>
+                <td><b>Выполнено (Ф.И.О.):</b></td>
+                <td><input type="text" name="executor_name" class="form-control" placeholder="Введите Ф.И.О." list="executor_name" ></td>
+                <datalist id="executor_name">
+                    <option value="Ерманов Оскар"></option>
+                        <option value="Вапаев Рустам"></option>
+                            <option value="Казкенов Асан"></option>
+                                <option value="Ладжаров Хаким"></option>
+                                    <option value="Абитбек Арыстан"></option>
+                                        <option value="Кыдыралиев Абай"></option>
+                                            <option value="Назарбаев Нурсултан"></option>
+                                                <option value="Байсултанов Эльдар"></option>
+                                                    <option value="Сулейменов Мейр"></option>
+                                                        <option value="Махсутов Бахтияр"></option>
+                                                            <option value="Каптелин Андрей"></option>
+                                                                <option value="Малыгин Андрей"></option>
+                                                                    <option value="Севидов Игорь"></option>
+                                                                        <option value="Кадыргали Нурсултан"></option>
+                                                                            <option value="Масимов Карим"></option>
+                                                                                <option value="Потанов Александр"></option>
+                                                                                
+                </datalist>
+            </tr>
+            <tr>
+                <td><b>Человеко-часы:</b></td>
+                <td><input type="number" name="hours" class="form-control" placeholder="Введите количество часов" required></td>
+            </tr>
+            <tr>
+                <td><b>Дата и время начала:</b></td>
+                <td><input type="datetime-local" name="start_time" id="start_time" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td><b>Дата и время окончания:</b></td>
+                <td><input type="datetime-local" name="end_time" id="end_time" class="form-control" required></td>
+            </tr>
+        </table>
+
+        <div>
+            <p><b>Ф.И.О. и подпись ЗАКАЗЧИКА:</b></p>
+            <p><input type="text" name="customer_signature" class="form-control" placeholder="Введите данные заказчика" value="Вдовцева Е.В." > </p>
+        </div>
+
+        <div>
+            <p><b>Ф.И.О. и подпись ИСПОЛНИТЕЛЯ:</b></p>
+            <p>
+                <input type="text" name="executor_signature" class="form-control" placeholder="Введите данные исполнителя" value="Ерманов О.В">
+            </p>
+        </div>
+
+        <div id="subcontractor-signature" style="display: none;">
+            <p><b>Ф.И.О. и подпись СУБПОДРЯДЧИКА:</b></p>
+            <input type="text"
+                   name="subcontractor_signature"
+                   class="form-control mb-2"
+                   placeholder="Введите данные исполнителя"
+                   list="subcontractor_list">
+            <datalist id="subcontractor_list">
+                <option value="Вапаев Рустам"></option>
+                <option value="Ладжаров Хаким"></option>
+                <option value="Абитбек Арыстан"></option>
+            </datalist>
+        </div>
+        
+        <script>
+            const executorField = document.getElementById('executor');
+            const subcontractorSignature = document.getElementById('subcontractor-signature');
+        
+            function toggleSubcontractor() {
+                if (executorField.value === "ТОО «GPS TRANS ASIA»") {
+                    subcontractorSignature.style.display = "block";
+                } else {
+                    subcontractorSignature.style.display = "none";
+                }
+            }
+        
+            // при ручном вводе
+            executorField.addEventListener('input', toggleSubcontractor);
+        
+            // 🔥 ВАЖНО: при автозаполнении
+            document.addEventListener('DOMContentLoaded', toggleSubcontractor);
+        </script>
+        
+        
+        <div>
+            <p><b>Ф.И.О. и подпись представителя Государственной контролирующей службы:</b></p>
+            <p><input type="text" name="state_service_signature" class="form-control" placeholder="Введите данные представителя"  value="Заместитель руководителя ТП «Нур Жолы» ДГД по области Жетысу Даукенов.С.К"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Создать акт</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const mainDate = document.getElementById('date');
+        const startTime = document.getElementById('start_time');
+        const endTime = document.getElementById('end_time');
+    
+        mainDate.addEventListener('change', function () {
+            if (!mainDate.value) return;
+    
+            const date = mainDate.value; // YYYY-MM-DD
+    
+            const startDefaultTime = startTime.value
+                ? startTime.value.split('T')[1]
+                : '09:00';
+    
+            const endDefaultTime = endTime.value
+                ? endTime.value.split('T')[1]
+                : '18:00';
+    
+            startTime.value = `${date}T${startDefaultTime}`;
+            endTime.value = `${date}T${endDefaultTime}`;
+        });
+    });
+    </script>
+{% endblock %}
+
+
+
+
